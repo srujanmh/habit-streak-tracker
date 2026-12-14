@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Streak Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <h1>Habit Streak Tracker</h1>
+        <p class="sub" id="today-label"></p>
+      </div>
+      <div class="summary" id="summary" aria-live="polite"></div>
+    </header>
+
+    <form id="add-form" class="add-form" autocomplete="off">
+      <input id="habit-name" type="text" maxlength="40" placeholder="New habit, e.g. Read 20 pages" required />
+      <div class="colors" role="radiogroup" aria-label="Habit colour" id="colors"></div>
+      <button type="submit">Add habit</button>
+    </form>
+
+    <section id="list" class="list" aria-label="Your habits"></section>
+
+    <p class="empty" id="empty">No habits yet. Add one above and tick off today.</p>
+
+    <footer class="foot">
+      <button type="button" id="export-btn" class="ghost">Export JSON</button>
+      <label class="ghost file">
+        Import JSON
+        <input type="file" id="import-input" accept="application/json" hidden />
+      </label>
+      <span class="hint">Saved in this browser only.</span>
+    </footer>
+  </main>
+
+  <template id="habit-tpl">
+    <article class="habit">
+      <div class="habit-head">
+        <span class="dot"></span>
+        <h2 class="name"></h2>
+        <button type="button" class="today-btn"></button>
+        <button type="button" class="del" aria-label="Delete habit">&times;</button>
+      </div>
+      <div class="stats">
+        <div><strong class="s-current"></strong><span>current</span></div>
+        <div><strong class="s-best"></strong><span>best</span></div>
+        <div><strong class="s-rate"></strong><span>last 30 days</span></div>
+      </div>
+      <div class="week" aria-label="Last 7 days"></div>
+      <div class="heat" aria-label="Last 12 weeks"></div>
+    </article>
+  </template>
+
+  <script src="habits.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
